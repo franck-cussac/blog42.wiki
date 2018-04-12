@@ -15,4 +15,8 @@ HDFS on connait bien. C'est Hadoop file System, la brique principale de Hadoop q
 
 ![morpheus](https://raw.githubusercontent.com/franck-cussac/blog42/master/morpheus%20hdfs.PNG)
 
-Un jour, quelqu'un est arrivé, a regardé le code du HDFS, a dit "c'est nul moi je fais mieux", et hop MapR est né. 
+Un jour, quelqu'un est arrivé, a regardé le code du HDFS, a dit "c'est nul moi je fais mieux", et hop MapR est né. MapR part du postulat que Java c'est lent, HDFS est fait en Java, donc HDFS c'est lent. C'est donc l'intégralité du HDFS que MapR a refait en C++ pour créer MapR-FS.
+Le problème c'est qu'en changeant le système de fichier, toutes les APIs Apache qui se basaient dessus ne peuvent plus fonctionner. C'est la raison pour laquelle MapR réécrit toutes ces APIs, pour l'adapter à son propre système de fichier.
+
+#### C'est bien beau tout ça mais moi en tant que dev, est-ce que je vais devoir apprendre à réutiliser tous mes outils sous MapR ?
+Et bien ça dépend ! Prenons le cas de Spark. Afin d'éviter au maximum les problèmes de migration d'un projet 
