@@ -19,4 +19,12 @@ Un jour, quelqu'un est arrivé, a regardé le code du HDFS, a dit "c'est nul moi
 Le problème c'est qu'en changeant le système de fichier, toutes les APIs Apache qui se basaient dessus ne peuvent plus fonctionner. C'est la raison pour laquelle MapR réécrit toutes ces APIs, pour l'adapter à son propre système de fichier.
 
 #### C'est bien beau tout ça mais moi en tant que dev, est-ce que je vais devoir apprendre à réutiliser tous mes outils sous MapR ?
-Et bien ça dépend ! Prenons le cas de Spark. Afin d'éviter au maximum les problèmes de migration d'un projet 
+Et bien ça dépend ! Certains outils vont s'utiliser de manière transparentes que se soit une version MapR ou Apache. C'est le cas de Spark.
+D'autres n'existent plus et sont entièrement remplacées par un outil exclusivement MapR avec de nouvelles fonctionnalités. C'est le cas de HBase qui devient MapR-DB.
+Enfin il y en a qui se comportent comme un mix des deux premiers comportements. Dans notre code on ne fait aucune différence entre la version MapR et Apache, mais derrière celui-ci a totalement été remplacé et le fonctionnement n'est plus du tout le même. C'est le cas de Kafka qui devient MapR-Streaming que je détaillerai plus tard.
+
+#### Et il y a rien d'autre qui change ? Ca va juste plus vite ?
+Si vous voulez vraiment tout savoir, vous trouverez un article bien détaillé [ici](https://www.dezyre.com/article/cloudera-vs-hortonworks-vs-mapr-hadoop-distribution-comparison-/190). Nous allons juste nous intéresser à un dernier point fort que MapR met en avant : MapR-Streaming.
+
+## MapR-Streaming vs Kafka
+Comme déjà dit précédemment, pour un développeur travailler avec MapR-Streaming ne change rien. L'API Kafka est toujours utilisé. Ce qui change c'est toute l'infrastructure physique et la gestion des topics qu'il y a derrière.
