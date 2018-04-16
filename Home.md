@@ -24,7 +24,11 @@ D'autres n'existent plus et sont entièrement remplacées par un outil exclusive
 Enfin il y en a qui se comportent comme un mix des deux premiers comportements. Dans notre code on ne fait aucune différence entre la version MapR et Apache, mais derrière celui-ci a totalement été remplacé et le fonctionnement n'est plus du tout le même. C'est le cas de Kafka qui devient MapR-Streaming que je détaillerai plus tard.
 
 #### Et il y a rien d'autre qui change ? Ca va juste plus vite ?
-Si vous voulez vraiment tout savoir, vous trouverez un article bien détaillé [ici](https://www.dezyre.com/article/cloudera-vs-hortonworks-vs-mapr-hadoop-distribution-comparison-/190). Nous allons juste nous intéresser à un dernier point fort que MapR met en avant : MapR-Streaming.
+Si vous voulez vraiment tout savoir, vous trouverez un article détaillé [ici](https://www.dezyre.com/article/cloudera-vs-hortonworks-vs-mapr-hadoop-distribution-comparison-/190). Nous allons juste nous intéresser à un dernier point fort que MapR met en avant : MapR-Streaming.
 
 ## MapR-Streaming vs Kafka
 Comme déjà dit précédemment, pour un développeur travailler avec MapR-Streaming ne change rien. L'API Kafka est toujours utilisé. Ce qui change c'est toute l'infrastructure physique et la gestion des topics qu'il y a derrière.
+Contrairement à l'utilisation d'un Kafka classique qui nécessite la mise en place de machines dédiées pour faire tourner le bestio, l'infrastructure MapR-Stream est directement intégré au cluster MapR. Cela signifie que les messages envoyées ainsi que le partitionnement et la réplication de ceux-ci sont directement gérés par MapR-FS. L'avantage est que l'on se retrouve avec un seul cluster à gérer au lieu de 2.
+Pour ce qui est des différences de performances, de scalabilités et de limites, je vous invite à regarder [cette article](https://mapr.com/blog/kafka-vs-mapr-streams-why-mapr/).
+
+Voici donc un bon exemple d'un outil totalement réécrit par MapR fonctionnant pourtant de la même façon pour un développeur que la version Apache. 
