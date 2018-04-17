@@ -32,3 +32,11 @@ Contrairement à l'utilisation d'un Kafka classique qui nécessite la mise en pl
 Pour ce qui est des différences de performances, de scalabilités et de limites, je vous invite à regarder [cette article](https://mapr.com/blog/kafka-vs-mapr-streams-why-mapr/).
 
 Voici donc un bon exemple d'un outil totalement réécrit par MapR fonctionnant pourtant de la même façon pour un développeur que la version Apache. 
+
+## Conclusions
+Ce qu'il faut retenir, c'est que MapR a totalement réécrit le système de fichier Hadoop afin d'en améliorer les performances. Les conséquences de ce choix les oblige également à rajouter des interfaces pour adapter chaque outil basé sur HDFS à MapR-FS. Dans l'ensemble tout est fait pour que l'utilisation de ces outils soient la même pour un développeur, qu'il soit sur MapR ou Hadoop.
+Après 6 mois à travailler avec MapR, les deux outils que je retiens le plus sont : 
+* MapR-Streaming
+* MapR-DB
+
+Cela fait plus de 6 mois que je travaille aujourd'hui sur un environnement MapR. 
