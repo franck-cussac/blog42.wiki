@@ -11,7 +11,7 @@ Alors que Big Data rime souvent avec open source et Apache, et que nous, dévelo
 On commence direct par le sujet qui fâche. Lorsqu'on travaille avec MapR, on peut s'assoir sur tout ce qui existe autour de Hadoop. Kafka, Spark, HBase et j'en passe... Bye-bye. Wait what ? Mais comment on fait pour travailler sans Spark quand on est Data Engineer ? Ouais bon j'ai peut être un peu exagéré. Tous ces outils sont présents et utilisable dans l'écosystème MapR, mais ont entièrement été retapés par MapR. Est-ce que ça veut dire qu'il faut tout réapprendre et retaper tout son code quand on passe sous MapR ? Oui et non, on verra ça plus tard mais commençons d'abord par comprendre ensemble pourquoi MapR s'embête à réécrire toutes les APIs Apache.
 
 ### HDFS vs MapR-FS
-HDFS on connait bien. C'est Hadoop file System, la brique principale de Hadoop qui permet de stocker les données de notre cluster et de gérer tous les problèmes de résilience, disponibilité etc... pour nous. On aime, c'est beau, ça marche bien, c'est open source bla bla bla...
+HDFS on connait bien. C'est Hadoop Distributed file System, la brique principale de Hadoop qui permet de stocker les données de notre cluster et de gérer tous les problèmes de résilience, disponibilité etc... pour nous. On aime, c'est beau, ça marche bien, c'est open source bla bla bla...
 
 ![morpheus](https://raw.githubusercontent.com/franck-cussac/blog42/master/morpheus%20hdfs.PNG)
 
