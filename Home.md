@@ -1,21 +1,17 @@
 # La Big Data avec MapR
 
-Et oui vous avez bien lu, aujourd'hui on va parler Big Data et surtout de MapR.
-
 ## L'open source c'est la vie !
 
-Alors que Big Data rime souvent avec open source et Apache, et que nous, développeurs, aimons bien l'open source, il existe certaines boites plus excentriques qui décident de partir vers des logiciels propriétaires au code source caché. Pourquoi me direz-vous ? L'open source est tellement formidable ! Pourquoi ne pas vouloir faire comme tout le monde ? C'est ce que nous allons voir.
+Quand on parle Big Data, on pense souvent aux outils encadrés par la fondation Apache. Hadoop, Spark, HBase... Leurs avantages c'est qu'ils font tous parti du monde de l'open source. C'est à dire libre de droit. Les outils open source sont très appréciés par nous développeurs. Cependant il existe aussi des outils propriétaires dont on entend souvent moins parler mais qui peuvent remplir la même fonction. Ces outils sont payants et le code source n'est pas accessible. Cela parait ajouter que des contraintes, alors pourquoi souhaiterait-on partir sur ce type de solution ? C'est ce que nous allons voir avec MapR.
 
 ## La compatibilité de l'écosystème MapR avec les APIs Apache
 ### Apache par MapR
-On commence direct par le sujet qui fâche. Lorsqu'on travaille avec MapR, on peut s'assoir sur tout ce qui existe autour de Hadoop. Kafka, Spark, HBase et j'en passe... Bye-bye. Wait what ? Mais comment on fait pour travailler sans Spark quand on est Data Engineer ? Ouais bon j'ai peut être un peu exagéré. Tous ces outils sont présents et utilisable dans l'écosystème MapR, mais ont entièrement été retapés par MapR. Est-ce que ça veut dire qu'il faut tout réapprendre et retaper tout son code quand on passe sous MapR ? Oui et non, on verra ça plus tard mais commençons d'abord par comprendre ensemble pourquoi MapR s'embête à réécrire toutes les APIs Apache.
+On commence direct par le sujet qui fâche. Lorsqu'on travaille avec MapR, on peut oublier sur tout ce qui existe autour de Hadoop. Kafka, Spark, HBase et j'en passe... Mais on peut plus rien faire ? Qu'est-ce qu'il me reste comme outil ? En faite ils ne sont pas inexistant à proprement parlé. Tous ces outils sont présents et utilisable dans l'écosystème MapR, mais ont entièrement ou partiellement été réécrits par MapR. Est-ce que ça veut dire qu'il faut tout réapprendre et retaper tout son code quand on passe sous MapR ? Oui et non, on verra ça plus tard mais commençons d'abord par comprendre ensemble pourquoi MapR réécrit toutes les APIs Apache.
 
 ### HDFS vs MapR-FS
-HDFS on connait bien. C'est Hadoop Distributed file System, la brique principale de Hadoop qui permet de stocker les données de notre cluster et de gérer tous les problèmes de résilience, disponibilité etc... pour nous. On aime, c'est beau, ça marche bien, c'est open source bla bla bla...
+HDFS on connait bien. C'est Hadoop Distributed file System, la brique principale de Hadoop qui permet de stocker les données de notre cluster et de gérer tous les problèmes de résilience, disponibilité etc... pour nous.
 
-![morpheus](https://raw.githubusercontent.com/franck-cussac/blog42/master/morpheus%20hdfs.PNG)
-
-Un jour, quelqu'un est arrivé, a regardé le code du HDFS, a dit "c'est nul moi je fais mieux", et hop MapR est né. MapR part du postulat que Java c'est lent, HDFS est fait en Java, donc HDFS c'est lent. C'est donc l'intégralité du HDFS que MapR a refait en C++ pour créer MapR-FS.
+Sauf qu'un jour, quelqu'un est arrivé, a regardé le code du HDFS, a dit "c'est nul moi je fais mieux", et hop MapR est né. MapR part du postulat que Java c'est lent, HDFS est fait en Java, donc HDFS c'est lent. C'est donc l'intégralité du HDFS que MapR a refait en C++ pour créer MapR-FS.
 
 Le problème c'est qu'en changeant le système de fichier, toutes les APIs Apache qui se basaient dessus ne peuvent plus fonctionner. C'est la raison pour laquelle MapR réécrit toutes ces APIs, pour l'adapter à son propre système de fichier.
 
@@ -25,9 +21,6 @@ Et bien ça dépend ! Certains outils vont s'utiliser de manière transparentes 
 D'autres n'existent plus et sont entièrement remplacées par un outil exclusivement MapR avec de nouvelles fonctionnalités. C'est le cas de HBase qui devient MapR-DB. Cependant l'API reste la même qu'HBase et vous pourrez donc sans problème migrer votre projet HBase sous MapR-DB.
 
 Enfin il y en a qui se comportent comme un mix des deux premiers comportements. Dans notre code on ne fait aucune différence entre la version MapR et Apache, mais derrière l'outil Apache a totalement été remplacé et le fonctionnement n'est plus du tout le même. C'est le cas de Kafka qui devient MapR-Streaming que je détaillerai plus tard.
-
-#### Et il y a rien d'autre qui change ? Ca va juste plus vite ?
-Si vous voulez vraiment tout savoir, vous trouverez un article détaillé [ici](https://www.dezyre.com/article/cloudera-vs-hortonworks-vs-mapr-hadoop-distribution-comparison-/190). Nous allons juste nous intéresser à un dernier point fort que MapR met en avant : MapR-Streaming.
 
 ## MapR-Streaming vs Kafka
 Comme déjà dit précédemment, pour un développeur travailler avec MapR-Streaming ne change rien. L'API Kafka est toujours utilisée. Ce qui change c'est toute l'infrastructure physique.
